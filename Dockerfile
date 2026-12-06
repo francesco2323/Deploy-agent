@@ -1,12 +1,12 @@
 # deploy-agent CLI image (no dashboard: the UI binds loopback by design).
 # Local build: docker build -t deploy-agent:dev --build-arg VERSION=dev .
-FROM python:3.12-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS build
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
 WORKDIR /src
 COPY pyproject.toml ./
 COPY src ./src
 RUN pip install --no-cache-dir build && python -m build --wheel --outdir /dist
 
-FROM python:3.12-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="deploy-agent" \
       org.opencontainers.image.version="${VERSION}" \
